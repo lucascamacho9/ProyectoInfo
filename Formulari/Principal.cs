@@ -49,5 +49,11 @@ namespace Formulari
             IntroduirLlista form = new IntroduirLlista(milista);
             form.ShowDialog();
         }
+
+        private void introduirCOMPANYIAToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Companyia form = new Companyia();
+            form.ShowDialog();
+        }
     }
 }

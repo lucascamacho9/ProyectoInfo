@@ -31,9 +31,10 @@
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.oPCIONSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fORMULARIToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.introduirLLISTAToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.simularToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.introduirLLISTAToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.introduirCOMPANYIAToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -54,6 +55,7 @@
             this.oPCIONSToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fORMULARIToolStripMenuItem,
             this.introduirLLISTAToolStripMenuItem,
+            this.introduirCOMPANYIAToolStripMenuItem,
             this.fToolStripMenuItem,
             this.simularToolStripMenuItem});
             this.oPCIONSToolStripMenuItem.Name = "oPCIONSToolStripMenuItem";
@@ -63,30 +65,37 @@
             // fORMULARIToolStripMenuItem
             // 
             this.fORMULARIToolStripMenuItem.Name = "fORMULARIToolStripMenuItem";
-            this.fORMULARIToolStripMenuItem.Size = new System.Drawing.Size(279, 34);
+            this.fORMULARIToolStripMenuItem.Size = new System.Drawing.Size(290, 34);
             this.fORMULARIToolStripMenuItem.Text = "NOU FLIGHT PLAN";
             this.fORMULARIToolStripMenuItem.Click += new System.EventHandler(this.fORMULARIToolStripMenuItem_Click);
+            // 
+            // introduirLLISTAToolStripMenuItem
+            // 
+            this.introduirLLISTAToolStripMenuItem.Name = "introduirLLISTAToolStripMenuItem";
+            this.introduirLLISTAToolStripMenuItem.Size = new System.Drawing.Size(290, 34);
+            this.introduirLLISTAToolStripMenuItem.Text = "Introduir LLISTA";
+            this.introduirLLISTAToolStripMenuItem.Click += new System.EventHandler(this.introduirLLISTAToolStripMenuItem_Click);
             // 
             // fToolStripMenuItem
             // 
             this.fToolStripMenuItem.Name = "fToolStripMenuItem";
-            this.fToolStripMenuItem.Size = new System.Drawing.Size(279, 34);
+            this.fToolStripMenuItem.Size = new System.Drawing.Size(290, 34);
             this.fToolStripMenuItem.Text = "D_Seguretat / T_Cicle";
             this.fToolStripMenuItem.Click += new System.EventHandler(this.fToolStripMenuItem_Click);
             // 
             // simularToolStripMenuItem
             // 
             this.simularToolStripMenuItem.Name = "simularToolStripMenuItem";
-            this.simularToolStripMenuItem.Size = new System.Drawing.Size(279, 34);
+            this.simularToolStripMenuItem.Size = new System.Drawing.Size(290, 34);
             this.simularToolStripMenuItem.Text = "Simular";
             this.simularToolStripMenuItem.Click += new System.EventHandler(this.simularToolStripMenuItem_Click);
             // 
-            // introduirLLISTAToolStripMenuItem
+            // introduirCOMPANYIAToolStripMenuItem
             // 
-            this.introduirLLISTAToolStripMenuItem.Name = "introduirLLISTAToolStripMenuItem";
-            this.introduirLLISTAToolStripMenuItem.Size = new System.Drawing.Size(279, 34);
-            this.introduirLLISTAToolStripMenuItem.Text = "Introduir LLISTA";
-            this.introduirLLISTAToolStripMenuItem.Click += new System.EventHandler(this.introduirLLISTAToolStripMenuItem_Click);
+            this.introduirCOMPANYIAToolStripMenuItem.Name = "introduirCOMPANYIAToolStripMenuItem";
+            this.introduirCOMPANYIAToolStripMenuItem.Size = new System.Drawing.Size(290, 34);
+            this.introduirCOMPANYIAToolStripMenuItem.Text = "Introduir COMPANYIA";
+            this.introduirCOMPANYIAToolStripMenuItem.Click += new System.EventHandler(this.introduirCOMPANYIAToolStripMenuItem_Click);
             // 
             // Principal
             // 
@@ -112,6 +121,7 @@
         private System.Windows.Forms.ToolStripMenuItem fToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem simularToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem introduirLLISTAToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem introduirCOMPANYIAToolStripMenuItem;
     }
 }
 

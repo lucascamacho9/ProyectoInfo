@@ -39,6 +39,10 @@
             this.canviVelocitatBox = new System.Windows.Forms.TextBox();
             this.COMPANYIA = new System.Windows.Forms.Label();
             this.companyiaBox = new System.Windows.Forms.TextBox();
+            this.telefonBox = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.correuBox = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -133,13 +137,48 @@
             this.companyiaBox.Name = "companyiaBox";
             this.companyiaBox.Size = new System.Drawing.Size(176, 26);
             this.companyiaBox.TabIndex = 10;
-        
+            // 
+            // telefonBox
+            // 
+            this.telefonBox.Location = new System.Drawing.Point(555, 142);
+            this.telefonBox.Name = "telefonBox";
+            this.telefonBox.Size = new System.Drawing.Size(176, 26);
+            this.telefonBox.TabIndex = 12;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(601, 119);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(82, 20);
+            this.label4.TabIndex = 11;
+            this.label4.Text = "TELEFON";
+            // 
+            // correuBox
+            // 
+            this.correuBox.Location = new System.Drawing.Point(555, 226);
+            this.correuBox.Name = "correuBox";
+            this.correuBox.Size = new System.Drawing.Size(176, 26);
+            this.correuBox.TabIndex = 14;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(551, 203);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(185, 20);
+            this.label5.TabIndex = 13;
+            this.label5.Text = "CORREU ELECTRÒNIC";
             // 
             // InfoAvio
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.correuBox);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.telefonBox);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.companyiaBox);
             this.Controls.Add(this.COMPANYIA);
             this.Controls.Add(this.canviVelocitatBox);
@@ -172,5 +211,9 @@
         private System.Windows.Forms.TextBox canviVelocitatBox;
         private System.Windows.Forms.Label COMPANYIA;
         private System.Windows.Forms.TextBox companyiaBox;
+        private System.Windows.Forms.TextBox telefonBox;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox correuBox;
+        private System.Windows.Forms.Label label5;
     }
 }
