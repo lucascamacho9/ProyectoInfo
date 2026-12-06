@@ -16,9 +16,11 @@ namespace Formulari
     {
         
         private FlightPlanList listaprincipal;
+        GestorBBDD miGestor = new GestorBBDD();
         public NouFlightPlan(FlightPlanList listaqueentra)
         {
             InitializeComponent();
+            miGestor.Iniciar();
             this.listaprincipal = listaqueentra;
         }
         private int countFP = 0;
@@ -51,8 +53,15 @@ namespace Formulari
                 {
                     FlightPlan p = new FlightPlan(IDBox.Text, textBoxCompany.Text, Convert.ToDouble(pXiBox.Text), Convert.ToDouble(pYiBox.Text), Convert.ToDouble(pXfBox.Text), Convert.ToDouble(pYfBox.Text), Convert.ToDouble(velocityBox.Text));
                     listaprincipal.AddFlightPlan(p);
+                    string companyia = textBoxCompany.Text;
                     MessageBox.Show("s'ha afegit correctament");
+                    bool res = miGestor.ExisteCompanyia(companyia);
+                    if (res == false)
+                    {
+                        MessageBox.Show("La companyia no està registrada, es recomana registrar-la al formulari de Companyia");
+                    }
                     
+
                     this.countFP++;
 
                     IDBox.Clear();
@@ -72,6 +81,7 @@ namespace Formulari
 
         private void buttonTancar_Click(object sender, EventArgs e)
         {
+            miGestor.Cerrar();
             Close();
         }
 

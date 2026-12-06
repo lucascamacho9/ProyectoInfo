@@ -11,24 +11,29 @@ namespace FlightLib
 {
     public class GestorBBDD
     {
-        SQLiteConnection cnx;
+        SQLiteConnection cnxClientes;
+        SQLiteConnection cnxCompanyies;
         public void Iniciar()
         {
-            string dataSource = "Data Source=miBD.db";
-            this.cnx = new SQLiteConnection(dataSource);
-            cnx.Open();
+            string dataSource1 = "Data Source=miBD.db";
+            this.cnxClientes = new SQLiteConnection(dataSource1);
+            this.cnxClientes.Open();
+            string dataSource2 = "Data Source=aerolinies.db";
+            this.cnxCompanyies = new SQLiteConnection(dataSource2);
+            this.cnxCompanyies.Open();
         }
 
         public void Cerrar()
         {
-            this.cnx.Close();
+            this.cnxClientes.Close();
+            this.cnxCompanyies.Close();
         }
 
         public DataTable GetClientes()
         {
             DataTable dt = new DataTable();
             string sql = "SELECT * FROM entrada";
-            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnx);
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnxClientes);
             adp.Fill(dt);
             return dt;
         }
@@ -36,7 +41,7 @@ namespace FlightLib
         public int InsertarCliente(string nom, int edat, string contrassenya)
         {
             string sql = "INSERT INTO entrada (CONTRASSENYA, nom, edat) VALUES (@contrassenya, @nom, @edat)";
-            SQLiteCommand cmd = new SQLiteCommand(sql, this.cnx);
+            SQLiteCommand cmd = new SQLiteCommand(sql, this.cnxClientes);
             cmd.Parameters.AddWithValue("@nom", nom);
             cmd.Parameters.AddWithValue("@edat", edat);
             cmd.Parameters.AddWithValue("@contrassenya", contrassenya);
@@ -60,11 +65,13 @@ namespace FlightLib
             return encontrado;
         }
 
+        /// Companyies de vol
+        
         public DataTable GetCompanyies()
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT * FROM aerolinies";
-            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnx);
+            string sql = "SELECT * FROM misaerolinies";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnxCompanyies);
             adp.Fill(dt);
             return dt;
         }
@@ -72,8 +79,9 @@ namespace FlightLib
         public bool ExisteCompanyia(string companyia)
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT companyia FROM aerolinies WHERE companyia = @companyia";
-            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnx);
+            string sql = "SELECT nom FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnxCompanyies);
+            bool encontrado = false;
             adp.SelectCommand.Parameters.AddWithValue("@companyia", companyia);
             adp.Fill(dt);
             return dt.Rows.Count > 0;
@@ -82,64 +90,35 @@ namespace FlightLib
         public string GetTelefon(string companyia)
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT telefon FROM aerolinies WHERE companyia = @companyia";
-            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnx);
+            string sql = "SELECT telefon FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnxCompanyies);
             adp.SelectCommand.Parameters.AddWithValue("@companyia", companyia);
             adp.Fill(dt);
-            bool encontrado = false;
-            for (int i = 0; i < dt.Rows.Count && !encontrado; i++)
-            {
-                if (dt.Rows[i]["companyia"].ToString() == companyia)
-                {
-                    encontrado = true;
-                }
-            }
-            
-            if (encontrado)
-            {
-                string telefon = Convert.ToString(dt.Rows[0]["telefon"]);
-                return telefon;
-            }
-            else 
-            { 
-                return null; 
-            }
-            
+
+            if (dt.Rows.Count > 0)
+                return Convert.ToString(dt.Rows[0]["telefon"]);
+            else
+                return null;
         }
-            
+
         public string GetCorreu(string companyia)
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT correu FROM aerolinies WHERE companyia = @companyia";
-            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnx);
+            string sql = "SELECT correu FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, this.cnxCompanyies);
             adp.SelectCommand.Parameters.AddWithValue("@companyia", companyia);
             adp.Fill(dt);
 
-            bool encontrado = false;
-            for (int i = 0; i < dt.Rows.Count && !encontrado; i++)
-            {
-                if (dt.Rows[i]["companyia"].ToString() == companyia)
-                {
-                    encontrado = true;
-                }
-            }
-
-            if (encontrado)
-            {
-                string correu = Convert.ToString(dt.Rows[0]["correu"]);
-                return correu   ;
-            }
+            if (dt.Rows.Count > 0)
+                return Convert.ToString(dt.Rows[0]["correu"]);
             else
-            {
                 return null;
-            }
-            
         }
 
         public int InsertarCompanyia(string nom, string telefon, string correu)
         {
-            string sql = "INSERT INTO aerolinies (companyia, telefon, correu) VALUES (@companyia, @telefon, @correu)";
-            SQLiteCommand cmd = new SQLiteCommand(sql, this.cnx);
+            string sql = "INSERT INTO misaerolinies (nom, telefon, correu) VALUES (@companyia, @telefon, @correu)";
+            SQLiteCommand cmd = new SQLiteCommand(sql, this.cnxCompanyies);
             cmd.Parameters.AddWithValue("@companyia", nom);
             cmd.Parameters.AddWithValue("@telefon", telefon);
             cmd.Parameters.AddWithValue("@correu", correu);

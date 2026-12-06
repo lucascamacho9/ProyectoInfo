@@ -45,7 +45,7 @@ namespace Formulari
                 }
                 string telefon2 = telefon1Box.Text;
                 string correu2 = correu1Box.Text;
-                DialogResult resposta = MessageBox.Show("vols afegir la companyia " + companyia + "amb telefon" + telefon2 + " i correu " + correu2 + "?" , "Afegir Companyia", MessageBoxButtons.YesNo);
+                DialogResult resposta = MessageBox.Show("vols afegir la companyia " + companyia + " amb telefon " + telefon2 + " i correu " + correu2 + " ?" , "Afegir Companyia", MessageBoxButtons.YesNo);
                 if (resposta == DialogResult.Yes)
                 {
                     try
