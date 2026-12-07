@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,7 +24,7 @@ namespace Formulari
         PictureBox[] vuelos;
         bool MoureAutomatic = false;
         Timer timerAutomatic;
-
+        List<CanviVelocitat> canvis = new List<CanviVelocitat>();
         public Simular()
         {
             InitializeComponent();
@@ -99,7 +100,6 @@ namespace Formulari
             miLista = CrearCopia(listaOriginal);
             temps_cicle = c;
             distancia_seguretat = d;
-
         }
 
         /// Treballarem amb una còpia del Flight Plan original així podem reinicial la simulació amb les dades originals
@@ -295,6 +295,7 @@ namespace Formulari
             int i = (int)p.Tag;
             InfoAvio f = new InfoAvio();
             f.setFlightPlan(miLista.GetFlightPlan(i));
+            f.setCanvis(canvis);
             f.ShowDialog();
         }
 
@@ -523,6 +524,37 @@ namespace Formulari
             else
             {
                 MessageBox.Show("No hay pasos anteriores para deshacer.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            StreamWriter w = null;
+            try
+            {
+                w = new StreamWriter("canvi_velocitat.txt");
+                w.WriteLine("Canvis de velocitat");
+                for (int i=0; i<canvis.Count; i++)
+                {
+                    CanviVelocitat c = canvis[i];
+                    string id = Convert.ToString(c.GetId());
+                    string velocitatAnterior = Convert.ToString(c.GetVelocitatAnterior());
+                    string velocitatNova = Convert.ToString(c.GetVelocitatNova());
+                    string companyia = Convert.ToString(c.GetCompanyia());
+                    string email = Convert.ToString(c.GetEmail());
+                    string telefon = Convert.ToString(c.GetTelefon());
+                    w.WriteLine("id: {0}, velocitat anterior: {1}, velocitat nova: {2}, companyia: {3}, email: {4}, telefon: {5}", id,velocitatAnterior ,velocitatNova, companyia, email, telefon);
+                }
+                w.Close();
+                MessageBox.Show("fitxer creat correctament");
+            }
+            catch (FileNotFoundException)
+            {
+                MessageBox.Show("No s'ha trobat un arxiu amb aquest nom");
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Error de format");
             }
         }
     }

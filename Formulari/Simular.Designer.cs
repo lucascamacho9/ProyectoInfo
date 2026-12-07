@@ -39,24 +39,25 @@
             this.nomfitxerBOX = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.buttonRetroceder = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // panelSimular
             // 
             this.panelSimular.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
-            this.panelSimular.Location = new System.Drawing.Point(270, 21);
+            this.panelSimular.Location = new System.Drawing.Point(304, 26);
             this.panelSimular.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelSimular.Name = "panelSimular";
-            this.panelSimular.Size = new System.Drawing.Size(444, 400);
+            this.panelSimular.Size = new System.Drawing.Size(500, 500);
             this.panelSimular.TabIndex = 0;
             this.panelSimular.Paint += new System.Windows.Forms.PaintEventHandler(this.panelSimular_Paint);
             // 
             // buttonMoure
             // 
-            this.buttonMoure.Location = new System.Drawing.Point(35, 10);
+            this.buttonMoure.Location = new System.Drawing.Point(39, 12);
             this.buttonMoure.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.buttonMoure.Name = "buttonMoure";
-            this.buttonMoure.Size = new System.Drawing.Size(169, 58);
+            this.buttonMoure.Size = new System.Drawing.Size(190, 72);
             this.buttonMoure.TabIndex = 1;
             this.buttonMoure.Text = "Moure Un Cicle";
             this.buttonMoure.UseVisualStyleBackColor = true;
@@ -65,10 +66,10 @@
             // buttonAutomatic
             // 
             this.buttonAutomatic.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.buttonAutomatic.Location = new System.Drawing.Point(35, 72);
+            this.buttonAutomatic.Location = new System.Drawing.Point(39, 90);
             this.buttonAutomatic.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.buttonAutomatic.Name = "buttonAutomatic";
-            this.buttonAutomatic.Size = new System.Drawing.Size(169, 45);
+            this.buttonAutomatic.Size = new System.Drawing.Size(190, 56);
             this.buttonAutomatic.TabIndex = 4;
             this.buttonAutomatic.Text = "Cicle Automàtic";
             this.buttonAutomatic.UseVisualStyleBackColor = false;
@@ -76,10 +77,10 @@
             // 
             // buttonDades
             // 
-            this.buttonDades.Location = new System.Drawing.Point(35, 170);
+            this.buttonDades.Location = new System.Drawing.Point(39, 212);
             this.buttonDades.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.buttonDades.Name = "buttonDades";
-            this.buttonDades.Size = new System.Drawing.Size(169, 46);
+            this.buttonDades.Size = new System.Drawing.Size(190, 58);
             this.buttonDades.TabIndex = 5;
             this.buttonDades.Text = "Dades dels Vols";
             this.buttonDades.UseVisualStyleBackColor = true;
@@ -88,10 +89,10 @@
             // PredecirButton
             // 
             this.PredecirButton.BackColor = System.Drawing.Color.White;
-            this.PredecirButton.Location = new System.Drawing.Point(35, 121);
+            this.PredecirButton.Location = new System.Drawing.Point(39, 151);
             this.PredecirButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.PredecirButton.Name = "PredecirButton";
-            this.PredecirButton.Size = new System.Drawing.Size(169, 45);
+            this.PredecirButton.Size = new System.Drawing.Size(190, 56);
             this.PredecirButton.TabIndex = 6;
             this.PredecirButton.Text = "Comprobar conflictes";
             this.PredecirButton.UseVisualStyleBackColor = false;
@@ -100,17 +101,17 @@
             // lblAlerta
             // 
             this.lblAlerta.AutoSize = true;
-            this.lblAlerta.Location = new System.Drawing.Point(265, 775);
+            this.lblAlerta.Location = new System.Drawing.Point(298, 969);
             this.lblAlerta.Name = "lblAlerta";
-            this.lblAlerta.Size = new System.Drawing.Size(0, 16);
+            this.lblAlerta.Size = new System.Drawing.Size(0, 20);
             this.lblAlerta.TabIndex = 7;
             // 
             // Restart
             // 
-            this.Restart.Location = new System.Drawing.Point(35, 307);
+            this.Restart.Location = new System.Drawing.Point(39, 384);
             this.Restart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Restart.Name = "Restart";
-            this.Restart.Size = new System.Drawing.Size(169, 43);
+            this.Restart.Size = new System.Drawing.Size(190, 54);
             this.Restart.TabIndex = 8;
             this.Restart.Text = "RESTART";
             this.Restart.UseVisualStyleBackColor = true;
@@ -118,10 +119,10 @@
             // 
             // buttonGuardarFlights
             // 
-            this.buttonGuardarFlights.Location = new System.Drawing.Point(24, 262);
+            this.buttonGuardarFlights.Location = new System.Drawing.Point(27, 328);
             this.buttonGuardarFlights.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.buttonGuardarFlights.Name = "buttonGuardarFlights";
-            this.buttonGuardarFlights.Size = new System.Drawing.Size(194, 41);
+            this.buttonGuardarFlights.Size = new System.Drawing.Size(218, 51);
             this.buttonGuardarFlights.TabIndex = 9;
             this.buttonGuardarFlights.Text = "Guardar Vols en un Fitxer";
             this.buttonGuardarFlights.UseVisualStyleBackColor = true;
@@ -129,36 +130,49 @@
             // 
             // nomfitxerBOX
             // 
-            this.nomfitxerBOX.Location = new System.Drawing.Point(55, 236);
+            this.nomfitxerBOX.Location = new System.Drawing.Point(62, 295);
             this.nomfitxerBOX.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nomfitxerBOX.Name = "nomfitxerBOX";
-            this.nomfitxerBOX.Size = new System.Drawing.Size(123, 22);
+            this.nomfitxerBOX.Size = new System.Drawing.Size(138, 26);
             this.nomfitxerBOX.TabIndex = 10;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(61, 218);
+            this.label1.Location = new System.Drawing.Point(69, 272);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(108, 16);
+            this.label1.Size = new System.Drawing.Size(129, 20);
             this.label1.TabIndex = 11;
             this.label1.Text = "Nom del FITXER";
             // 
             // buttonRetroceder
             // 
-            this.buttonRetroceder.Location = new System.Drawing.Point(35, 355);
+            this.buttonRetroceder.Location = new System.Drawing.Point(39, 444);
+            this.buttonRetroceder.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.buttonRetroceder.Name = "buttonRetroceder";
-            this.buttonRetroceder.Size = new System.Drawing.Size(169, 39);
+            this.buttonRetroceder.Size = new System.Drawing.Size(190, 49);
             this.buttonRetroceder.TabIndex = 12;
             this.buttonRetroceder.Text = "Retrocedir un cicle";
             this.buttonRetroceder.UseVisualStyleBackColor = true;
             this.buttonRetroceder.Click += new System.EventHandler(this.buttonRetroceder_Click);
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(39, 533);
+            this.button1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(190, 49);
+            this.button1.TabIndex = 13;
+            this.button1.Text = "Fitxer amb canvis de velocitat";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // Simular
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1073, 550);
+            this.ClientSize = new System.Drawing.Size(1207, 688);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.buttonRetroceder);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.nomfitxerBOX);
@@ -192,5 +206,6 @@
         private System.Windows.Forms.TextBox nomfitxerBOX;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button buttonRetroceder;
+        private System.Windows.Forms.Button button1;
     }
 }

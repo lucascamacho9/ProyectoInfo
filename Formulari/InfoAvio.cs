@@ -15,7 +15,7 @@ namespace Formulari
     public partial class InfoAvio : Form
     {
         FlightPlan myFlight;
-        double novaVelocitat;
+        List<CanviVelocitat> canvis;
         GestorBBDD miGestor = new GestorBBDD();
         public InfoAvio()
         {
@@ -26,6 +26,11 @@ namespace Formulari
         public void setFlightPlan(FlightPlan f)
         {
             this.myFlight = f;
+        }
+
+        public void setCanvis(List<CanviVelocitat> c)
+        {
+            this.canvis = c;
         }
 
         private void InfoAvio_Load(object sender, EventArgs e)
@@ -53,10 +58,17 @@ namespace Formulari
         private void canviVelocitat_Click(object sender, EventArgs e)
         {
             double novaVelocitat = Convert.ToDouble(canviVelocitatBox.Text);
+            double velocitatAnteiror = myFlight.GetVelocidad();
             myFlight.SetVelocidad(novaVelocitat);
             speedBox.Text = myFlight.GetVelocidad().ToString("F2");
             canviVelocitatBox.Clear();
+            if (canvis != null)
+            {
+                canvis.Add(new CanviVelocitat(myFlight.GetID(), myFlight.GetCompany(), correuBox.Text, telefonBox.Text, velocitatAnteiror, novaVelocitat));
+            }
         }
+
+
 
     }
 }
