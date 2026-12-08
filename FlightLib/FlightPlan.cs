@@ -17,6 +17,10 @@ namespace FlightLib
         Position finalPosition; // posicion final
         double velocidad;
         Stack<Position> historialPosiciones;
+        List<Position> ruta = new List<Position>();      // puntos del desvío (verde + azules) en orden de clic
+        List<bool> rutaVerde = new List<bool>();         // rutaVerde[i] = true si ruta[i] es verde
+        int indiceRuta = 0;                              // primer punto de la ruta aún no alcanzado
+        Stack<int> historialIndices = new Stack<int>();  // para que Retroceder también devuelva el índice
 
         // Constructures
         public FlightPlan(string id, string company,double cpx, double cpy, double fpx, double fpy, double velocidad)
@@ -102,38 +106,42 @@ namespace FlightLib
             }
         }
 
+        private Position ObjetivoActual()
+        {
+            if (indiceRuta < ruta.Count)
+                return ruta[indiceRuta];
+            return finalPosition;
+        }
+
         public void Mover(double tiempo)
-        // Mueve el vuelo a la posición correspondiente a viajar durante el tiempo que se recibe como parámetro
         {
             historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
+            historialIndices.Push(indiceRuta);
 
-            bool ha_llegado = false;
-            if (HasArrived())
+            double distanciaRestante = tiempo * this.velocidad / 60;
+
+            // Avanzamos tramo a tramo: si llegamos a un punto, lo que sobra se usa hacia el siguiente
+            while (distanciaRestante > 0 && !HasArrived())
             {
-                ha_llegado = true;
-            }
+                Position objetivo = ObjetivoActual();
+                double dist = currentPosition.Distancia(objetivo);
 
-            else
-            {
-                //Calculamos la distancia recorrida en el tiempo dado
-                double distancia = tiempo * this.velocidad / 60;
-
-                //Calculamos las razones trigonométricas
-                double hipotenusa = Math.Sqrt((finalPosition.GetX() - currentPosition.GetX()) * (finalPosition.GetX() - currentPosition.GetX()) + (finalPosition.GetY() - currentPosition.GetY()) * (finalPosition.GetY() - currentPosition.GetY()));
-                double coseno = (finalPosition.GetX() - currentPosition.GetX()) / hipotenusa;
-                double seno = (finalPosition.GetY() - currentPosition.GetY()) / hipotenusa;
-
-                //Caculamos la nueva posición del vuelo
-                double x = currentPosition.GetX() + distancia * coseno;
-                double y = currentPosition.GetY() + distancia * seno;
-
-                Position nextPosition = new Position(x, y);
-                if (currentPosition.Distancia(nextPosition) < hipotenusa)
-                    currentPosition = nextPosition;
+                if (distanciaRestante >= dist)
+                {
+                    currentPosition = new Position(objetivo.GetX(), objetivo.GetY());
+                    distanciaRestante = distanciaRestante - dist;
+                    if (indiceRuta < ruta.Count)
+                        indiceRuta++;          // era un punto del desvío: pasamos al siguiente
+                }
                 else
-                    currentPosition = finalPosition;
+                {
+                    double coseno = (objetivo.GetX() - currentPosition.GetX()) / dist;
+                    double seno = (objetivo.GetY() - currentPosition.GetY()) / dist;
+                    currentPosition = new Position(currentPosition.GetX() + distanciaRestante * coseno,
+                                                   currentPosition.GetY() + distanciaRestante * seno);
+                    distanciaRestante = 0;
+                }
             }
-
         }
 
         public bool Retroceder()
@@ -141,6 +149,7 @@ namespace FlightLib
             if (historialPosiciones.Count > 0)
             {
                 currentPosition = historialPosiciones.Pop();
+                indiceRuta = Math.Min(historialIndices.Pop(), ruta.Count);
                 return true;
             }
             return false;
@@ -148,6 +157,8 @@ namespace FlightLib
         public void Reestart()
         {
             historialPosiciones.Clear();
+            historialIndices.Clear();
+            indiceRuta = 0;
             currentPosition = new Position(initialPosition.GetX(), initialPosition.GetY());
         }
 
@@ -288,11 +299,65 @@ namespace FlightLib
             }
         }
 
+        // Crea el punto verde sobre el tramo 'tramo' de la trayectoria (0 = el tramo actual).
+        // Lo que hubiera planeado más allá de ese punto se descarta.
+        public void IniciarDesvio(Position verde, int tramo)
+        {
+            int corte = indiceRuta + tramo;
+            ruta.RemoveRange(corte, ruta.Count - corte);
+            rutaVerde.RemoveRange(corte, rutaVerde.Count - corte);
+            ruta.Add(verde);
+            rutaVerde.Add(true);
+        }
+
+        public void AnadirPuntoAzul(Position azul)
+        {
+            ruta.Add(azul);
+            rutaVerde.Add(false);
+        }
+
+        public void LimpiarRuta()
+        {
+            ruta.Clear();
+            rutaVerde.Clear();
+            indiceRuta = 0;
+        }
+
+        // Posición actual -> puntos pendientes -> destino
+        public List<Position> GetTrayectoria()
+        {
+            List<Position> puntos = new List<Position>();
+            puntos.Add(currentPosition);
+            for (int i = indiceRuta; i < ruta.Count; i++)
+                puntos.Add(ruta[i]);
+            puntos.Add(finalPosition);
+            return puntos;
+        }
+
+        public List<Position> GetRuta() { return ruta; }
+        public List<bool> GetRutaVerde() { return rutaVerde; }
+        public int GetIndiceRuta() { return indiceRuta; }
+
+        // Para la simulación "fantasma" de PredecirButton: copia solo los puntos pendientes
+        public void CopiarRutaDe(FlightPlan otro)
+        {
+            ruta.Clear();
+            rutaVerde.Clear();
+            indiceRuta = 0;
+            for (int i = otro.indiceRuta; i < otro.ruta.Count; i++)
+            {
+                ruta.Add(new Position(otro.ruta[i].GetX(), otro.ruta[i].GetY()));
+                rutaVerde.Add(otro.rutaVerde[i]);
+            }
+        }
+
         public FlightPlan Copia ()
         {
             FlightPlan copia = new FlightPlan(this.id, this.company, this.initialPosition.GetX(), this.initialPosition.GetY(), this.finalPosition.GetX(), this.finalPosition.GetY(), this.velocidad);
             return copia;
         }
+
+        
 
         public void EscribeConsola()
         // escribe en consola los datos del plan de vuelo

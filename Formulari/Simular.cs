@@ -25,6 +25,9 @@ namespace Formulari
         bool MoureAutomatic = false;
         Timer timerAutomatic;
         List<CanviVelocitat> canvis = new List<CanviVelocitat>();
+        bool modoDesvio = false;
+        FlightPlan vueloEnEdicion = null;
+        
         public Simular()
         {
             InitializeComponent();
@@ -32,6 +35,7 @@ namespace Formulari
             timerAutomatic = new Timer();
             timerAutomatic.Interval = 250; // 250 ms entre movimientos 
             timerAutomatic.Tick += timerAutomatic_Tick;
+            panelSimular.MouseClick += panelSimular_MouseClick;
         }
 
         private void MoureAvions()
@@ -344,6 +348,9 @@ namespace Formulari
             using (Brush brushConflicto = new SolidBrush(Color.FromArgb(100, 255, 0, 0))) // Rojo semitransparente
             using (Font fontID = new Font("Arial", 8, FontStyle.Bold))
             using (Brush brushID = new SolidBrush(Color.Black))
+            // Per dibuixar els punts per canviar la trajectòria, si estem en mode desviament
+            using (Brush brushVerde = new SolidBrush(Color.Green))
+            using (Brush brushAzul = new SolidBrush(Color.Blue))
             {
                 float r = ToPixels(distancia_seguretat);
 
@@ -354,10 +361,23 @@ namespace Formulari
                     float px = ToPixels(pos.GetX());
                     float py = ToPixels(pos.GetY());
 
-                    Position fin = f.GetFinalPosition();
+                    // Trayectoria: posición actual -> puntos pendientes -> destino
+                    List<Position> tray = f.GetTrayectoria();
+                    for (int k = 0; k < tray.Count - 1; k++)
+                    {
+                        e.Graphics.DrawLine(penLinia,
+                            ToPixels(tray[k].GetX()), ToPixels(tray[k].GetY()),
+                            ToPixels(tray[k + 1].GetX()), ToPixels(tray[k + 1].GetY()));
+                    }
 
-                    // Línea de trayectoria
-                    e.Graphics.DrawLine(penLinia, px, py, ToPixels(fin.GetX()), ToPixels(fin.GetY()));
+                    // Puntos del desvío: verde el primero de cada desvío, azul el resto
+                    List<Position> ruta = f.GetRuta();
+                    List<bool> verde = f.GetRutaVerde();
+                    for (int k = f.GetIndiceRuta(); k < ruta.Count; k++)
+                    {
+                        Brush brushPunto = verde[k] ? brushVerde : brushAzul;
+                        e.Graphics.FillEllipse(brushPunto, ToPixels(ruta[k].GetX()) - 5, ToPixels(ruta[k].GetY()) - 5, 10, 10);
+                    }
 
                     // Elipse de seguridad
                     if (dibujadoEnConflicto[i])
@@ -557,6 +577,116 @@ namespace Formulari
                 MessageBox.Show("Error de format");
             }
         }
+
+        ///MILLORA V3 AMB AJUDA
+
+        private double FromPixels(int px)
+        {
+            return px / escala;
+        }
+
+        // Distancia de un punto (px,py) a un segmento a-b, y el punto del segmento más cercano
+        private double DistanciaASegmento(double px, double py, Position a, Position b, out Position proyeccion)
+        {
+            double dx = b.GetX() - a.GetX();
+            double dy = b.GetY() - a.GetY();
+            double largo2 = dx * dx + dy * dy;
+            double t = 0;
+            if (largo2 > 0)
+            {
+                t = ((px - a.GetX()) * dx + (py - a.GetY()) * dy) / largo2;
+                if (t < 0) t = 0;
+                if (t > 1) t = 1;
+            }
+            double qx = a.GetX() + t * dx;
+            double qy = a.GetY() + t * dy;
+            proyeccion = new Position(qx, qy);
+            return Math.Sqrt((px - qx) * (px - qx) + (py - qy) * (py - qy));
+        }
+
+        // Busca si (mx,my) cae sobre la trayectoria de algún vuelo (tolerancia 6 píxeles)
+        private bool BuscarTrayectoria(double mx, double my, out FlightPlan vuelo, out int tramo, out Position punto)
+        {
+            vuelo = null;
+            tramo = 0;
+            punto = null;
+            double mejor = 6 / escala;
+
+            for (int i = 0; i < miLista.GetNumber(); i++)
+            {
+                FlightPlan f = miLista.GetFlightPlan(i);
+                if (f.HasArrived()) continue;
+
+                List<Position> tray = f.GetTrayectoria();
+                for (int k = 0; k < tray.Count - 1; k++)
+                {
+                    Position proy;
+                    double d = DistanciaASegmento(mx, my, tray[k], tray[k + 1], out proy);
+                    if (d < mejor)
+                    {
+                        mejor = d;
+                        vuelo = f;
+                        tramo = k;
+                        punto = proy;
+                    }
+                }
+            }
+            return vuelo != null;
+        }
+
+        private void panelSimular_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (!modoDesvio) return;
+
+            double mx = FromPixels(e.X);
+            double my = FromPixels(e.Y);
+
+            if (vueloEnEdicion == null)
+            {
+                // Primer clic: tiene que caer sobre una línea de trayectoria -> punto verde
+                FlightPlan vuelo;
+                int tramo;
+                Position punto;
+                if (BuscarTrayectoria(mx, my, out vuelo, out tramo, out punto))
+                {
+                    vuelo.IniciarDesvio(punto, tramo);
+                    vueloEnEdicion = vuelo;
+                }
+            }
+            else
+            {
+                // Siguientes clics: puntos azules, en orden de clic
+                vueloEnEdicion.AnadirPuntoAzul(new Position(mx, my));
+            }
+            panelSimular.Invalidate();
+        }
+
+        private void buttonDesviar_Click(object sender, EventArgs e)
+        {
+            modoDesvio = !modoDesvio;
+            vueloEnEdicion = null;
+
+            if (modoDesvio)
+            {
+                MoureAutomatic = false;              // pausamos para poder hacer clic con calma
+                timerAutomatic.Enabled = false;
+                buttonDesviar.Text = "Terminar desvío";
+                panelSimular.Cursor = Cursors.Cross;
+            }
+            else
+            {
+                buttonDesviar.Text = "Desviar vuelo";
+                panelSimular.Cursor = Cursors.Default;
+            }
+        }
+
+        private void buttonBorrarDesvio_Click(object sender, EventArgs e)
+        {
+            for (int i = 0; i < miLista.GetNumber(); i++)
+                miLista.GetFlightPlan(i).LimpiarRuta();
+            vueloEnEdicion = null;
+            panelSimular.Invalidate();
+        }
     }
-    
+
 }

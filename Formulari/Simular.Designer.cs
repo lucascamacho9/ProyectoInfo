@@ -40,6 +40,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.buttonRetroceder = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
+            this.buttonDesviar = new System.Windows.Forms.Button();
+            this.buttonBorrarDesvio = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // panelSimular
@@ -158,20 +160,44 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(39, 533);
+            this.button1.Location = new System.Drawing.Point(27, 501);
             this.button1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(190, 49);
+            this.button1.Size = new System.Drawing.Size(218, 47);
             this.button1.TabIndex = 13;
-            this.button1.Text = "Fitxer amb canvis de velocitat";
+            this.button1.Text = "Fitxer canvis de velocitat";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // buttonDesviar
+            // 
+            this.buttonDesviar.Location = new System.Drawing.Point(39, 556);
+            this.buttonDesviar.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.buttonDesviar.Name = "buttonDesviar";
+            this.buttonDesviar.Size = new System.Drawing.Size(190, 46);
+            this.buttonDesviar.TabIndex = 14;
+            this.buttonDesviar.Text = "DESVIAR VOL";
+            this.buttonDesviar.UseVisualStyleBackColor = true;
+            this.buttonDesviar.Click += new System.EventHandler(this.buttonDesviar_Click);
+            // 
+            // buttonBorrarDesvio
+            // 
+            this.buttonBorrarDesvio.Location = new System.Drawing.Point(39, 610);
+            this.buttonBorrarDesvio.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.buttonBorrarDesvio.Name = "buttonBorrarDesvio";
+            this.buttonBorrarDesvio.Size = new System.Drawing.Size(190, 46);
+            this.buttonBorrarDesvio.TabIndex = 15;
+            this.buttonBorrarDesvio.Text = "BORRAR DESVIO";
+            this.buttonBorrarDesvio.UseVisualStyleBackColor = true;
+            this.buttonBorrarDesvio.Click += new System.EventHandler(this.buttonBorrarDesvio_Click);
             // 
             // Simular
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1207, 688);
+            this.ClientSize = new System.Drawing.Size(1272, 688);
+            this.Controls.Add(this.buttonBorrarDesvio);
+            this.Controls.Add(this.buttonDesviar);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.buttonRetroceder);
             this.Controls.Add(this.label1);
@@ -207,5 +233,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button buttonRetroceder;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button buttonDesviar;
+        private System.Windows.Forms.Button buttonBorrarDesvio;
     }
 }
