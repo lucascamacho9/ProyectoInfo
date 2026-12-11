@@ -35,6 +35,8 @@
             this.correu1Box = new System.Windows.Forms.TextBox();
             this.telefon1Box = new System.Windows.Forms.TextBox();
             this.buttonCompanyia = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.buttonClose = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -96,11 +98,35 @@
             this.buttonCompanyia.UseVisualStyleBackColor = false;
             this.buttonCompanyia.Click += new System.EventHandler(this.buttonCompanyia_Click);
             // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.button1.Location = new System.Drawing.Point(619, 12);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(169, 56);
+            this.button1.TabIndex = 7;
+            this.button1.Text = "VEURE TOTES LES COMPNAYIES";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // buttonClose
+            // 
+            this.buttonClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.buttonClose.Location = new System.Drawing.Point(659, 393);
+            this.buttonClose.Name = "buttonClose";
+            this.buttonClose.Size = new System.Drawing.Size(129, 45);
+            this.buttonClose.TabIndex = 8;
+            this.buttonClose.Text = "CLOSE";
+            this.buttonClose.UseVisualStyleBackColor = false;
+            this.buttonClose.Click += new System.EventHandler(this.buttonClose_Click);
+            // 
             // Companyia
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.buttonClose);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.buttonCompanyia);
             this.Controls.Add(this.telefon1Box);
             this.Controls.Add(this.correu1Box);
@@ -124,5 +150,7 @@
         private System.Windows.Forms.TextBox correu1Box;
         private System.Windows.Forms.TextBox telefon1Box;
         private System.Windows.Forms.Button buttonCompanyia;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button buttonClose;
     }
 }

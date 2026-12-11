@@ -67,8 +67,5 @@ namespace Formulari
                 canvis.Add(new CanviVelocitat(myFlight.GetID(), myFlight.GetCompany(), correuBox.Text, telefonBox.Text, velocitatAnteiror, novaVelocitat));
             }
         }
-
-
-
     }
 }

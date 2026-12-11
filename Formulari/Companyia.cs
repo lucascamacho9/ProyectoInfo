@@ -69,5 +69,17 @@ namespace Formulari
                         
             }
         }
+
+        private void buttonClose_Click(object sender, EventArgs e)
+        {
+            Close();
+            miGestor.Cerrar();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            INFOCompanyies f2 = new INFOCompanyies();
+            f2.ShowDialog();
+        }
     }
 }

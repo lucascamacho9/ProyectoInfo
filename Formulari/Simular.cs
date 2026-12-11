@@ -547,6 +547,8 @@ namespace Formulari
             }
         }
 
+        
+        /// BUTTON PER ESCRIURE ELS CANVIS
         private void button1_Click(object sender, EventArgs e)
         {
             StreamWriter w = null;
