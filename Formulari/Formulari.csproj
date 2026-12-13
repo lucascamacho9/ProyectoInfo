@@ -120,6 +120,11 @@
     <Compile Include="Simular.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="SimularDisseny.cs">
+      <DependentUpon>Simular.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InformePDF.cs" />
+    <Compile Include="Tema.cs" />
     <Compile Include="Simular.Designer.cs">
       <DependentUpon>Simular.cs</DependentUpon>
     </Compile>

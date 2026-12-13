@@ -19,6 +19,7 @@ namespace Formulari
         public datagrid()
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
         }
 
         public void TomaInfo(FlightLib.FlightPlanList llista, List<double> velocitatsinicials)

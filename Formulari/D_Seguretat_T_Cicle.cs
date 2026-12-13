@@ -18,6 +18,7 @@ namespace Formulari
         public D_Seguretat_T_Cicle()
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
         }
 
         private void afegir_seg_tem_button_Click(object sender, EventArgs e)

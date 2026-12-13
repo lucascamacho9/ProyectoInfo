@@ -17,6 +17,7 @@ namespace Formulari
         public Companyia()
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
             miGestor.Iniciar();
         }
 

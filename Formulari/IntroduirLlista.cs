@@ -19,6 +19,7 @@ namespace Formulari
         public IntroduirLlista(FlightPlanList milista)
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
             this.milista = milista;
         }
 

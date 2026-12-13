@@ -19,6 +19,7 @@ namespace Formulari
         public Distancia_Entre_Vols()
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
         }
 
         public void setFlightPlans(FlightPlan a, FlightPlanList llista)

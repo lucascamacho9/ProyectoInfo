@@ -20,6 +20,10 @@ namespace Formulari
         public Principal()
         {
             InitializeComponent();  
+            // ===== INICI CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+            Tema.Aplicar(this);
+            Tema.CrearPortada(this);   // pantalla de benvinguda, veure Tema.cs
+            // ===== FINAL CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
         }
 
         private void fORMULARIToolStripMenuItem_Click(object sender, EventArgs e)

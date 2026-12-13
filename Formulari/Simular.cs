@@ -36,6 +36,11 @@ namespace Formulari
             timerAutomatic.Interval = 250; // 250 ms entre movimientos 
             timerAutomatic.Tick += timerAutomatic_Tick;
             panelSimular.MouseClick += panelSimular_MouseClick;
+
+            // ===== INICI CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+            Tema.Aplicar(this);
+            AplicarDissenySimulador();   // està al fitxer SimularDisseny.cs
+            // ===== FINAL CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
         }
 
         private void MoureAvions()
@@ -126,8 +131,14 @@ namespace Formulari
 
         private void ColocarAvio(PictureBox p, Position pos)
         {
-            p.Location = new Point((int)Math.Round(ToPixels(pos.GetX())) - p.Width / 2,
-                          (int)Math.Round(ToPixels(pos.GetY())) - p.Height / 2);
+            // ===== INICI CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+            // S'hi suma margeRadar perquè ara el radar té un marge al voltant
+            // (abans: sense el "+ margeRadar")
+            p.Location = new Point((int)Math.Round(ToPixels(pos.GetX())) - p.Width / 2 + margeRadar,
+                          (int)Math.Round(ToPixels(pos.GetY())) - p.Height / 2 + margeRadar);
+            // Gira la icona de l'avió cap on va
+            ActualitzarIconaAvio(p);
+            // ===== FINAL CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
         }
 
         private void ComprovarConflicteInicial()
@@ -318,6 +329,11 @@ namespace Formulari
         {
             if (miLista == null) return;
 
+            // ===== INICI CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+            // Fons del radar (quadrícula, cercles, destinacions...)
+            DibuixarFonsRadar(e.Graphics);
+            // ===== FINAL CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+
             // Calculamos los conflictos
             int numAviones = miLista.GetNumber();
             bool[] dibujadoEnConflicto = new bool[numAviones];
@@ -342,15 +358,20 @@ namespace Formulari
             }
 
             // Dibujamos las trayectorias y las elipses
-            using (Pen penLinia = new Pen(Color.Red, 2))
-            using (Pen penElipseNormal = new Pen(Color.Blue, 1))
-            using (Pen penElipseConflicto = new Pen(Color.Red, 2)) // Borde rojo grueso
-            using (Brush brushConflicto = new SolidBrush(Color.FromArgb(100, 255, 0, 0))) // Rojo semitransparente
-            using (Font fontID = new Font("Arial", 8, FontStyle.Bold))
-            using (Brush brushID = new SolidBrush(Color.Black))
+            // ===== INICI CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
+            // Només s'han canviat els COLORS perquè es vegin bé sobre el radar fosc.
+            // Abans: ruta Red, elipse Blue, conflicte Red / (100,255,0,0),
+            //        lletra Arial negra, punts Green i Blue
+            using (Pen penLinia = new Pen(Color.FromArgb(170, 0, 190, 255), 2))
+            using (Pen penElipseNormal = new Pen(Color.FromArgb(120, 120, 190, 255), 1))
+            using (Pen penElipseConflicto = new Pen(Color.FromArgb(255, 80, 80), 2)) // Borde rojo grueso
+            using (Brush brushConflicto = new SolidBrush(Color.FromArgb(70, 255, 60, 60))) // Rojo semitransparente
+            using (Font fontID = new Font(Tema.FONT, 8, FontStyle.Bold))
+            using (Brush brushID = new SolidBrush(Color.FromArgb(230, 238, 247)))
             // Per dibuixar els punts per canviar la trajectòria, si estem en mode desviament
-            using (Brush brushVerde = new SolidBrush(Color.Green))
-            using (Brush brushAzul = new SolidBrush(Color.Blue))
+            using (Brush brushVerde = new SolidBrush(Color.FromArgb(46, 204, 113)))
+            using (Brush brushAzul = new SolidBrush(Color.FromArgb(52, 152, 255)))
+            // ===== FINAL CODI CLAUDE: INTERFÍCIE MÉS BONICA =====
             {
                 float r = ToPixels(distancia_seguretat);
 
@@ -391,7 +412,8 @@ namespace Formulari
                     }
 
                     // ID del vuelo
-                    e.Graphics.DrawString(f.GetID(), fontID, brushID, px + 8, py - 18);
+                    // CLAUDE (interfície): text una mica més separat perquè l'avió és més gran (abans: px + 8, py - 18)
+                    e.Graphics.DrawString(f.GetID(), fontID, brushID, px + 12, py - 22);
                 }
             }
         }
@@ -551,40 +573,103 @@ namespace Formulari
         /// BUTTON PER ESCRIURE ELS CANVIS
         private void button1_Click(object sender, EventArgs e)
         {
-            StreamWriter w = null;
+            // ###################################################################
+            // ##  INICI CODI CLAUDE: PROCÉS PDF                                ##
+            // ###################################################################
+            // Abans aquest botó escrivia "canvi_velocitat.txt". Ara crea un
+            // informe PDF (el codi que el dibuixa és al fitxer InformePDF.cs).
+
+            if (canvis.Count == 0)
+            {
+                MessageBox.Show("Encara no hi ha cap canvi de velocitat registrat.\n" +
+                    "Clica sobre un avió, canvia-li la velocitat i torna-ho a provar.",
+                    "Informe PDF", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Finestra per triar on es desa (per defecte, a Baixades)
+            SaveFileDialog dialeg = new SaveFileDialog();
+            dialeg.Title = "Desar l'informe de canvis de velocitat";
+            dialeg.Filter = "Document PDF (*.pdf)|*.pdf";
+            dialeg.FileName = "canvis_velocitat_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".pdf";
+            string baixades = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            if (Directory.Exists(baixades))
+                dialeg.InitialDirectory = baixades;
+            else
+                dialeg.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+
+            if (dialeg.ShowDialog() != DialogResult.OK) return;
+
             try
             {
-                w = new StreamWriter("canvi_velocitat.txt");
-                w.WriteLine("Canvis de velocitat");
-                for (int i=0; i<canvis.Count; i++)
+                InformePDF.Generar(dialeg.FileName, canvis);
+            }
+            catch (IOException)
+            {
+                MessageBox.Show("No s'ha pogut desar el PDF. Potser el tens obert en un altre programa.",
+                    "Informe PDF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("No tens permís per desar el PDF en aquesta carpeta.",
+                    "Informe PDF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult resposta = MessageBox.Show("Informe PDF creat correctament:\n" + dialeg.FileName +
+                "\n\nVols obrir-lo ara?", "Informe PDF", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+            if (resposta == DialogResult.Yes)
+            {
+                try
                 {
-                    CanviVelocitat c = canvis[i];
-                    string id = Convert.ToString(c.GetId());
-                    string velocitatAnterior = Convert.ToString(c.GetVelocitatAnterior());
-                    string velocitatNova = Convert.ToString(c.GetVelocitatNova());
-                    string companyia = Convert.ToString(c.GetCompanyia());
-                    string email = Convert.ToString(c.GetEmail());
-                    string telefon = Convert.ToString(c.GetTelefon());
-                    w.WriteLine("id: {0}, velocitat anterior: {1}, velocitat nova: {2}, companyia: {3}, email: {4}, telefon: {5}", id,velocitatAnterior ,velocitatNova, companyia, email, telefon);
+                    System.Diagnostics.Process.Start(dialeg.FileName);
                 }
-                w.Close();
-                MessageBox.Show("fitxer creat correctament");
+                catch (Exception)
+                {
+                    MessageBox.Show("No s'ha pogut obrir el PDF automàticament. El trobaràs a:\n" + dialeg.FileName);
+                }
             }
-            catch (FileNotFoundException)
-            {
-                MessageBox.Show("No s'ha trobat un arxiu amb aquest nom");
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Error de format");
-            }
+
+            // ---- Codi original (fitxer .txt), substituït pel PDF ----
+            // StreamWriter w = null;
+            // try
+            // {
+            //     w = new StreamWriter("canvi_velocitat.txt");
+            //     w.WriteLine("Canvis de velocitat");
+            //     for (int i=0; i<canvis.Count; i++)
+            //     {
+            //         CanviVelocitat c = canvis[i];
+            //         string id = Convert.ToString(c.GetId());
+            //         string velocitatAnterior = Convert.ToString(c.GetVelocitatAnterior());
+            //         string velocitatNova = Convert.ToString(c.GetVelocitatNova());
+            //         string companyia = Convert.ToString(c.GetCompanyia());
+            //         string email = Convert.ToString(c.GetEmail());
+            //         string telefon = Convert.ToString(c.GetTelefon());
+            //         w.WriteLine("id: {0}, velocitat anterior: {1}, velocitat nova: {2}, companyia: {3}, email: {4}, telefon: {5}", id,velocitatAnterior ,velocitatNova, companyia, email, telefon);
+            //     }
+            //     w.Close();
+            //     MessageBox.Show("fitxer creat correctament");
+            // }
+            // catch (FileNotFoundException)
+            // {
+            //     MessageBox.Show("No s'ha trobat un arxiu amb aquest nom");
+            // }
+            // catch (FormatException)
+            // {
+            //     MessageBox.Show("Error de format");
+            // }
+            // ###################################################################
+            // ##  FINAL CODI CLAUDE: PROCÉS PDF                                ##
+            // ###################################################################
         }
 
         ///MILLORA V3 AMB AJUDA
 
         private double FromPixels(int px)
         {
-            return px / escala;
+            // CLAUDE (interfície): es resta el marge del radar (abans: return px / escala;)
+            return (px - margeRadar) / escala;
         }
 
         // Distancia de un punto (px,py) a un segmento a-b, y el punto del segmento más cercano

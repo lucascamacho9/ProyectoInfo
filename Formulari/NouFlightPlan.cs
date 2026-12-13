@@ -20,6 +20,7 @@ namespace Formulari
         public NouFlightPlan(FlightPlanList listaqueentra)
         {
             InitializeComponent();
+            Tema.Aplicar(this);   // CLAUDE (interfície): estil nou, veure Tema.cs
             miGestor.Iniciar();
             this.listaprincipal = listaqueentra;
         }
