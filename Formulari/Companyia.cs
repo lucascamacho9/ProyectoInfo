@@ -82,5 +82,45 @@ namespace Formulari
             INFOCompanyies f2 = new INFOCompanyies();
             f2.ShowDialog();
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            string companyia = companyia1Box.Text.Trim();
+            if (companyia==null)
+            {
+                MessageBox.Show("Has d'omplir el camp de la companyia abans d'eliminar-la.");
+                return;
+            }
+
+            if (!miGestor.ExisteCompanyia(companyia))
+            {
+                MessageBox.Show("La companyia " + companyia + " no està registrada.");
+                return;
+            }
+
+            DialogResult resposta = MessageBox.Show("Vols eliminar la companyia " + companyia + "?", "Eliminar Companyia", MessageBoxButtons.YesNo);
+            if (resposta == DialogResult.Yes)
+            {
+                try
+                {
+                    int resultat = miGestor.RemoveCompanyia(companyia);
+                    if (resultat != 0)
+                    {
+                        MessageBox.Show("Companyia eliminada correctament.");
+                        companyia1Box.Clear();
+                        telefon1Box.Clear();
+                        correu1Box.Clear();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error al eliminar la companyia.");
+                    }
+                }
+                catch
+                {
+                    MessageBox.Show("Error al eliminar la companyia.");
+                }
+            }
+        }
     }
 }

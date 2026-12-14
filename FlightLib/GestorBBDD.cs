@@ -125,7 +125,16 @@ namespace FlightLib
             int filesAfectades = cmd.ExecuteNonQuery();
             return filesAfectades;
         }   
-        
+
+        public int RemoveCompanyia(string nom)///elimina una companyia de la base de dades
+        {
+            string sql = "DELETE FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
+            SQLiteCommand cmd = new SQLiteCommand(sql, this.cnxCompanyies);
+            cmd.Parameters.AddWithValue("@companyia", nom);
+            int filesAfectades = cmd.ExecuteNonQuery();
+            return filesAfectades;
+        }
+
 
     }
 }
