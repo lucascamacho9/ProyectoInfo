@@ -13,7 +13,7 @@ namespace FlightLib
     {
         SQLiteConnection cnxClientes;
         SQLiteConnection cnxCompanyies;
-        public void Iniciar()
+        public void Iniciar()///inicia la connexió amb les bases de dades
         {
             string dataSource1 = "Data Source=miBD.db";
             this.cnxClientes = new SQLiteConnection(dataSource1);
@@ -23,13 +23,13 @@ namespace FlightLib
             this.cnxCompanyies.Open();
         }
 
-        public void Cerrar()
+        public void Cerrar()///tanca la connexió amb les bases de dades
         {
             this.cnxClientes.Close();
             this.cnxCompanyies.Close();
         }
 
-        public DataTable GetClientes()
+        public DataTable GetClientes()///obté la llista de clients
         {
             DataTable dt = new DataTable();
             string sql = "SELECT * FROM entrada";
@@ -38,7 +38,7 @@ namespace FlightLib
             return dt;
         }
 
-        public int InsertarCliente(string nom, int edat, string contrassenya)
+        public int InsertarCliente(string nom, int edat, string contrassenya)///afegeix un client a la base de dades
         {
             string sql = "INSERT INTO entrada (CONTRASSENYA, nom, edat) VALUES (@contrassenya, @nom, @edat)";
             SQLiteCommand cmd = new SQLiteCommand(sql, this.cnxClientes);
@@ -49,7 +49,7 @@ namespace FlightLib
             return filesAfectades;
         }
 
-        public bool ClienteRegistrado(string nom, int edat, string contrassenya)
+        public bool ClienteRegistrado(string nom, int edat, string contrassenya)///comprova si un client ja està registrat a la base de dades
         {
             DataTable dt = GetClientes();
             int i = 0;
@@ -67,7 +67,7 @@ namespace FlightLib
 
         /// Companyies de vol
         
-        public DataTable GetCompanyies()
+        public DataTable GetCompanyies()///obté la llista de companyies
         {
             DataTable dt = new DataTable();
             string sql = "SELECT * FROM misaerolinies";
@@ -76,7 +76,7 @@ namespace FlightLib
             return dt;
         }
 
-        public bool ExisteCompanyia(string companyia)
+        public bool ExisteCompanyia(string companyia)///comprova si una companyia ja està registrada a la base de dades
         {
             DataTable dt = new DataTable();
             string sql = "SELECT nom FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
@@ -87,7 +87,7 @@ namespace FlightLib
             return dt.Rows.Count > 0;
         }
 
-        public string GetTelefon(string companyia)
+        public string GetTelefon(string companyia)///dona el telèfon d'una companyia
         {
             DataTable dt = new DataTable();
             string sql = "SELECT telefon FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
@@ -101,7 +101,7 @@ namespace FlightLib
                 return null;
         }
 
-        public string GetCorreu(string companyia)
+        public string GetCorreu(string companyia)///dona el correu d'una companyia
         {
             DataTable dt = new DataTable();
             string sql = "SELECT correu FROM misaerolinies WHERE nom = @companyia COLLATE NOCASE";
@@ -115,7 +115,7 @@ namespace FlightLib
                 return null;
         }
 
-        public int InsertarCompanyia(string nom, string telefon, string correu)
+        public int InsertarCompanyia(string nom, string telefon, string correu)///inseriex una companyia a la base de dades
         {
             string sql = "INSERT INTO misaerolinies (nom, telefon, correu) VALUES (@companyia, @telefon, @correu)";
             SQLiteCommand cmd = new SQLiteCommand(sql, this.cnxCompanyies);

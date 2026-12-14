@@ -41,31 +41,31 @@ namespace FlightLib
             return this.id;
         }
 
-        public Position GetInitialPosition()
+        public Position GetInitialPosition() ///Posició inical
         {
             return this.initialPosition;
         }
-        public Position GetCurrentPosition()
+        public Position GetCurrentPosition()///Posició actual
         {
             return this.currentPosition;
         }
 
-        public Position GetFinalPosition()
+        public Position GetFinalPosition()///Posició final
         {
             return this.finalPosition;
         }
 
-        public double GetVelocidad()
+        public double GetVelocidad()///Velocitat
         {
             return this.velocidad;
         }
 
-        public void SetId(string id)
+        public void SetId(string id)///Identificador
         {
             this.id = id;
         }
 
-        public string GetCompany()
+        public string GetCompany()///Aconseguir la Companyia
         {
             return this.company;
         }   
@@ -94,7 +94,7 @@ namespace FlightLib
         // setter del atributo velocidad
         { this.velocidad = velocidad; }
 
-        public Boolean HasArrived()
+        public Boolean HasArrived()///Indica si el vol ha arribat al destí
         {
             if (currentPosition.Distancia(finalPosition) == 0)
             {
@@ -113,7 +113,7 @@ namespace FlightLib
             return finalPosition;
         }
 
-        public void Mover(double tiempo)
+        public void Mover(double tiempo)/// mou el vol segons la velocitat i el temps donat
         {
             historialPosiciones.Push(new Position(currentPosition.GetX(), currentPosition.GetY()));
             historialIndices.Push(indiceRuta);
@@ -144,7 +144,7 @@ namespace FlightLib
             }
         }
 
-        public bool Retroceder()
+        public bool Retroceder()///retrocedeix a la posició anterior
         {
             if (historialPosiciones.Count > 0)
             {
@@ -154,7 +154,7 @@ namespace FlightLib
             }
             return false;
         }
-        public void Reestart()
+        public void Reestart()///torna a començar la simulació
         {
             historialPosiciones.Clear();
             historialIndices.Clear();
@@ -162,12 +162,12 @@ namespace FlightLib
             currentPosition = new Position(initialPosition.GetX(), initialPosition.GetY());
         }
 
-        public double Distance(FlightPlan plan)
+        public double Distance(FlightPlan plan)///calcula la distancia entre 2 vols
         {
             return this.currentPosition.Distancia(plan.currentPosition);
         }
 
-        public bool EstaEnDestino()
+        public bool EstaEnDestino()///mesura si el vol ha arribat a la posició final
         {
             bool resultado = false;
             if (currentPosition.Distancia(finalPosition) == 0)
@@ -175,7 +175,7 @@ namespace FlightLib
             return resultado;
         }
 
-        public bool Conflicto(FlightPlan b, double distanciaSeguridad)
+        public bool Conflicto(FlightPlan b, double distanciaSeguridad)///mesura si una altre el·lipse col·lisiona amb el vol
 
         {
             bool conflicto = false; 
@@ -184,7 +184,7 @@ namespace FlightLib
             return conflicto;
         }
 
-        public void SumarNudos(double v)
+        public void SumarNudos(double v)///augmenta la velocitat del vol 
         {
             this.velocidad = velocidad + v;
         }

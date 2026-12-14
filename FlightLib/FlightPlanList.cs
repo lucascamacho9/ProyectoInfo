@@ -12,13 +12,13 @@ namespace FlightLib
         List <FlightPlan> vector = new List<FlightPlan>();
         int number = 0;
 
-        public int AddFlightPlan(FlightPlan p)
+        public int AddFlightPlan(FlightPlan p)///afegeix un vol a la llista de vols
         {
             vector.Add(p);
             number++;
             return 0;
         }
-        public FlightPlan GetFlightPlan(int i)
+        public FlightPlan GetFlightPlan(int i)///Aconsegueix un vol de la llista de vols
         {
             if (i < 0 || i >= number)
             {
@@ -30,7 +30,7 @@ namespace FlightLib
             }
 
         }
-        public void Mover(double tiempo)
+        public void Mover(double tiempo)///mou tots els vols de la llista segons el temps passat per paràmetre
         {
             int i = 0;
             while (i < number)
@@ -40,7 +40,7 @@ namespace FlightLib
             }
         }
         
-        public void EscribeConsola()
+        public void EscribeConsola()///escriu a la consola tots els vols de la llista
         {
             int i = 0;
             while (i < number)
@@ -51,7 +51,7 @@ namespace FlightLib
             }
         }
 
-        public void MesNudos(double v)
+        public void MesNudos(double v)///augmenta la velocitat de tots els vols de la llista segons el valor passat per paràmetre
         {
             int i = 0;
             while (i < number)
@@ -62,12 +62,12 @@ namespace FlightLib
         }
 
 
-        public int GetNumber()
+        public int GetNumber()///Aconsegueix el nombre de vols de la llista
         {
             return this.number;
         }
 
-        public List<FlightPlan> leerFichero (string nom_flitxer)
+        public List<FlightPlan> leerFichero (string nom_flitxer)///llegeix un fitxer i crea una llista de vols amb el contingut del fitxer
         {
             List<FlightPlan> nova = new List<FlightPlan>();
             
@@ -116,12 +116,13 @@ namespace FlightLib
                 
             }
 
-        public int escrivirListaFichero(string nom_fitxer)
+        public int escrivirListaFichero(string nom_fitxer)///escriu a un fitxer el contingut de la llista de vols
         {
-            StreamWriter W = new StreamWriter(nom_fitxer);
+            StreamWriter W = null; 
             int i = 0;
             try
             {
+                W = new StreamWriter(nom_fitxer);
                 while (i < number)
                 {
                     FlightPlan f = vector[i];
@@ -139,6 +140,11 @@ namespace FlightLib
             {
                 Console.WriteLine("Error en el format del fitxer");
                 return -2;
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Posa nom al fitxer");
+                return -1;
             }
 
             return 0;
